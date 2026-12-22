@@ -1,14 +1,76 @@
-# Local configuration and secrets
+# Local environments. Only commit sanitized examples and templates.
 .env
 .env.*
 !.env.example
+!.env.sample
+!.env.template
+!.env.*.example
+!.env.*.sample
+!.env.*.template
+.envrc.local
+.direnv/
 
-# Shell editor backups and swap files
+# Local credentials and tool configuration
+.netrc
+_netrc
+.git-credentials
+**/.docker/config.json
+**/.aws/credentials
+**/.aws/sso/cache/
+**/.aws/cli/cache/
+**/.codex/config.toml
+/secrets/
+
+# Private keys and key bundles. Keep public keys and certificates visible.
+id_rsa
+id_dsa
+id_ecdsa
+id_ed25519
+id_ecdsa_sk
+id_ed25519_sk
+*.key
+*.p12
+*.pfx
+*.key.pem
+*-key.pem
+*.private.pem
+private.pem
+private_key.pem
+privkey*.pem
+
+# Local installer downloads and test output at the repository root
+/downloads/
+/tmp/
+/logs/
+/go[0-9]*.*-*.tar.gz
+/edit-[0-9]*-*.tar.gz
+/.go-install.*/
+/.edit-install.*/
+/*.log
+/*.part
+
+# Shell history, editor recovery files and patch leftovers
+.bash_history
+.zsh_history
 *~
 *.swp
 *.swo
+.*.sw[a-n]
+*.bak
+*.orig
+*.rej
+*.tmp
+.#*
+\#*#
+.idea/workspace.xml
+.history/
 
-# Operating system metadata
+# Metadata from Windows, macOS and Linux
 .DS_Store
+._*
+__MACOSX/
 Thumbs.db
-Desktop.ini
+ehthumbs.db
+[Dd]esktop.ini
+.Trash-*/
+.nfs*
